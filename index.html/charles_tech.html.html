@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charles Tech — Kampala, Uganda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#04060d;--bg2:#080c18;--surface:#0d1224;--surface2:#111830;
+  --border:rgba(99,140,255,0.1);--border2:rgba(99,140,255,0.2);
+  --accent:#3b6eff;--accent2:#6b9bff;
+  --green:#00c896;--green2:#00f5b7;
+  --text:#eef2ff;--muted:#7a8ab0;--muted2:#3a4560;
+  --wa:#25d366;--wa2:#128c4e;
+  --font-h:'Playfair Display',Georgia,serif;
+  --font-b:'Outfit',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* WHATSAPP FLOAT */
+.waf{position:fixed;bottom:2rem;right:2rem;z-index:999;display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem}
+.wab-tip{background:rgba(8,12,24,0.95);backdrop-filter:blur(10px);border:0.5px solid rgba(37,211,102,0.3);border-radius:12px;padding:0.7rem 1rem;font-size:0.8rem;color:var(--text);max-width:190px;text-align:right;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity 0.3s,transform 0.3s}
+.waf:hover .wab-tip{opacity:1;transform:translateY(0)}
+.wab{width:56px;height:56px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:transform 0.2s,background 0.2s;animation:wap 2.5s ease-in-out infinite}
+.wab:hover{transform:scale(1.1);background:var(--wa2)}
+.wab svg{width:28px;height:28px;fill:#fff}
+@keyframes wap{0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)}50%{box-shadow:0 4px 32px rgba(37,211,102,0.7)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 5vw;background:rgba(4,6,13,0.82);backdrop-filter:blur(18px);border-bottom:0.5px solid var(--border)}
+.logo{font-family:var(--font-h);font-weight:700;font-size:1.4rem;color:var(--text);text-decoration:none}
+.logo span{color:var(--accent2);font-style:italic}
+.nlinks{display:flex;gap:0.2rem;list-style:none;align-items:center}
+.nlinks a{text-decoration:none;font-size:0.875rem;font-weight:500;color:var(--muted);padding:0.4rem 0.85rem;border-radius:6px;transition:color 0.2s,background 0.2s}
+.nlinks a:hover,.nlinks a.on{color:var(--text);background:rgba(59,110,255,0.08)}
+.ncta{background:var(--accent)!important;color:#fff!important;font-weight:600!important;border-radius:6px!important;transition:background 0.2s!important}
+.ncta:hover{background:var(--accent2)!important}
+.mbtn{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer;padding:0.25rem}
+
+/* PAGES */
+.pg{display:none}.pg.on{display:block}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 5vw 5rem;position:relative;overflow:hidden}
+.horbs{position:absolute;inset:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px)}
+.o1{width:700px;height:700px;background:rgba(59,110,255,0.18);top:-150px;right:-200px}
+.o2{width:400px;height:400px;background:rgba(0,200,150,0.1);bottom:-100px;left:-80px}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1;max-width:1200px;margin:0 auto;width:100%}
+.htag{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.73rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--green2);background:rgba(0,200,150,0.1);border:0.5px solid rgba(0,200,150,0.3);padding:0.4rem 0.9rem;border-radius:100px;margin-bottom:1.5rem}
+.htag::before{content:'';width:6px;height:6px;background:var(--green2);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(0.5)}}
+h1{font-family:var(--font-h);font-size:clamp(2.8rem,4.5vw,4.8rem);font-weight:800;line-height:1.08;letter-spacing:-0.01em;margin-bottom:1.5rem}
+h1 em{font-style:italic;color:var(--accent2)}
+.hsub{font-size:1.05rem;color:var(--muted);max-width:480px;margin-bottom:2.5rem;line-height:1.85}
+.hbtns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-p{display:inline-flex;align-items:center;gap:0.6rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:0.92rem;padding:0.85rem 1.85rem;border-radius:8px;border:none;cursor:pointer;transition:background 0.2s,transform 0.15s,box-shadow 0.2s}
+.btn-p:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(59,110,255,0.38)}
+.btn-o{display:inline-flex;align-items:center;gap:0.6rem;background:transparent;color:var(--text);text-decoration:none;font-weight:600;font-size:0.92rem;padding:0.85rem 1.85rem;border-radius:8px;border:0.5px solid var(--border2);cursor:pointer;transition:border-color 0.2s,background 0.2s}
+.btn-o:hover{border-color:var(--accent);background:rgba(59,110,255,0.07)}
+.btn-w{display:inline-flex;align-items:center;gap:0.6rem;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;font-size:0.92rem;padding:0.85rem 1.65rem;border-radius:8px;border:none;cursor:pointer;transition:background 0.2s,transform 0.15s}
+.btn-w:hover{background:var(--wa2);transform:translateY(-2px)}
+.btn-w svg{width:19px;height:19px;fill:#fff;flex-shrink:0}
+.himgs{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.hi{border-radius:14px;overflow:hidden;position:relative}
+.hi img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.78) saturate(0.85)}
+.hi::after{content:'';position:absolute;inset:0;background:linear-gradient(145deg,rgba(59,110,255,0.2) 0%,transparent 60%);pointer-events:none}
+.hi:nth-child(1){grid-row:span 2}
+.hi:nth-child(2){height:175px}
+.hi:nth-child(3){height:175px}
+
+/* STATS */
+.sbar{background:var(--surface);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:2rem 5vw}
+.sin{max-width:1200px;margin:0 auto;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1.5rem}
+.st{text-align:center;padding:0 2rem;border-right:0.5px solid var(--border)}
+.st:last-child{border-right:none}
+.stn{font-family:var(--font-h);font-size:2.4rem;font-weight:800;color:var(--accent2);letter-spacing:-0.03em;line-height:1;margin-bottom:0.3rem}
+.stl{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
+
+/* COMMON SECTION */
+section{padding:6rem 5vw}
+.si{max-width:1200px;margin:0 auto}
+.stag{font-size:0.73rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--green2);margin-bottom:0.75rem}
+h2{font-family:var(--font-h);font-size:clamp(2rem,3.5vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-0.01em;margin-bottom:1rem}
+.ss{color:var(--muted);max-width:540px;margin-bottom:3.5rem;line-height:1.85}
+
+/* SERVICES */
+#services{background:var(--bg2)}
+.svg{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.5rem}
+.svc{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;padding:2rem;position:relative;overflow:hidden;transition:border-color 0.25s,transform 0.25s}
+.svc:hover{border-color:rgba(59,110,255,0.4);transform:translateY(-3px)}
+.svc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--green2));transform:scaleX(0);transform-origin:left;transition:transform 0.35s}
+.svc:hover::before{transform:scaleX(1)}
+.svico{width:50px;height:50px;background:rgba(59,110,255,0.1);border:0.5px solid rgba(59,110,255,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:1.25rem}
+.svc h3{font-family:var(--font-h);font-weight:700;font-size:1.05rem;margin-bottom:0.75rem}
+.svc p{color:var(--muted);font-size:0.88rem;line-height:1.75}
+
+/* PORTFOLIO */
+#portfolio{background:var(--bg)}
+.ptabs{display:flex;gap:0.5rem;margin-bottom:2.5rem;flex-wrap:wrap}
+.ptab{background:transparent;border:0.5px solid var(--border);border-radius:8px;padding:0.5rem 1rem;font-size:0.83rem;font-weight:500;color:var(--muted);cursor:pointer;font-family:var(--font-b);transition:all 0.2s}
+.ptab.on,.ptab:hover{background:rgba(59,110,255,0.12);border-color:var(--accent);color:var(--accent2)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.5rem}
+.pc{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;transition:transform 0.25s,border-color 0.25s}
+.pc:hover{transform:translateY(-4px);border-color:var(--border2)}
+.pimg{height:195px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative}
+.pbody{padding:1.5rem}
+.ptag2{display:inline-block;font-size:0.7rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent2);background:rgba(59,110,255,0.1);border-radius:4px;padding:0.2rem 0.6rem;margin-bottom:0.75rem}
+.pc h3{font-family:var(--font-h);font-size:1rem;font-weight:700;margin-bottom:0.5rem}
+.pc p{color:var(--muted);font-size:0.86rem;line-height:1.7}
+.ptechs{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem}
+.tpill{font-size:0.7rem;font-weight:500;color:var(--muted);background:var(--bg2);border:0.5px solid var(--border);border-radius:100px;padding:0.2rem 0.6rem}
+
+/* PRICING */
+#pricing{background:var(--bg2)}
+.pricegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:1.5rem;align-items:start}
+.pcard{background:var(--surface);border:0.5px solid var(--border);border-radius:16px;padding:2rem;position:relative;overflow:hidden;transition:transform 0.25s}
+.pcard:hover{transform:translateY(-3px)}
+.pcard.feat{border-color:var(--accent);background:linear-gradient(145deg,rgba(59,110,255,0.08) 0%,var(--surface) 60%)}
+.pbadge{position:absolute;top:1.25rem;right:1.25rem;background:var(--accent);color:#fff;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:0.28rem 0.7rem;border-radius:100px}
+.pname{font-size:0.82rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.pamt{font-family:var(--font-h);font-size:2.8rem;font-weight:800;letter-spacing:-0.03em;color:var(--text);line-height:1;margin-bottom:0.2rem}
+.pamt sup{font-size:1.1rem;vertical-align:super}
+.pper{font-size:0.8rem;color:var(--muted);margin-bottom:1.5rem}
+.pdiv{border:none;border-top:0.5px solid var(--border);margin:1.25rem 0}
+.pfeat{list-style:none;display:flex;flex-direction:column;gap:0.7rem}
+.pfeat li{display:flex;gap:0.65rem;font-size:0.88rem;color:var(--muted);align-items:flex-start}
+.pfeat li::before{content:'✓';color:var(--green2);font-weight:700;flex-shrink:0;margin-top:2px}
+.pfeat li.no{color:var(--muted2)}
+.pfeat li.no::before{content:'–';color:var(--muted2)}
+.pcta{display:block;text-align:center;margin-top:2rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:0.88rem;padding:0.85rem;border-radius:8px;transition:background 0.2s,transform 0.15s}
+.pcta:hover{background:var(--accent2);transform:translateY(-1px)}
+.pcta.out{background:transparent;border:0.5px solid var(--border2);color:var(--text)}
+.pcta.out:hover{border-color:var(--accent);background:rgba(59,110,255,0.08);color:var(--accent2)}
+
+/* ABOUT */
+#about{background:var(--bg)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.aimg{border-radius:16px;overflow:hidden;position:relative}
+.aimg img{width:100%;display:block;filter:brightness(0.75) saturate(0.85);border-radius:16px}
+.aimg::after{content:'';position:absolute;inset:0;background:linear-gradient(145deg,rgba(59,110,255,0.22) 0%,transparent 65%);border-radius:16px;pointer-events:none}
+.abadge{position:absolute;bottom:1.5rem;left:1.5rem;z-index:2;background:rgba(4,6,13,0.92);backdrop-filter:blur(10px);border:0.5px solid var(--border);border-radius:10px;padding:0.8rem 1rem}
+.abadge strong{font-family:var(--font-h);font-size:1.5rem;font-weight:800;color:var(--accent2);display:block;line-height:1;margin-bottom:2px}
+.abadge span{font-size:0.73rem;color:var(--muted)}
+.alist{list-style:none;margin-top:2rem}
+.alist li{display:flex;align-items:flex-start;gap:0.85rem;padding:0.8rem 0;border-bottom:0.5px solid var(--border);font-size:0.9rem;color:var(--muted)}
+.alist li::before{content:'→';color:var(--accent2);flex-shrink:0;margin-top:2px}
+
+/* CONTACT */
+#contact{background:var(--bg2)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.citems{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.citem{display:flex;gap:1rem;align-items:flex-start;background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:1.2rem}
+.cico{width:40px;height:40px;flex-shrink:0;background:rgba(59,110,255,0.1);border:0.5px solid rgba(59,110,255,0.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px}
+.clbl{font-size:0.73rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.09em;margin-bottom:3px}
+.cval{font-size:0.9rem;color:var(--text);line-height:1.6}
+.cval a{color:var(--text);text-decoration:none;transition:color 0.2s}
+.cval a:hover{color:var(--accent2)}
+.wa-cb{display:flex;align-items:center;gap:0.85rem;background:rgba(37,211,102,0.08);border:0.5px solid rgba(37,211,102,0.25);border-radius:12px;padding:1.2rem;text-decoration:none;transition:background 0.2s}
+.wa-cb:hover{background:rgba(37,211,102,0.15)}
+.wa-cb svg{width:26px;height:26px;fill:var(--wa);flex-shrink:0}
+.wa-cb strong{display:block;font-size:0.92rem;font-weight:600;color:var(--text);margin-bottom:2px}
+.wa-cb span{font-size:0.8rem;color:var(--muted)}
+.cform{background:var(--surface);border:0.5px solid var(--border);border-radius:16px;padding:2.5rem}
+.cform h3{font-family:var(--font-h);font-size:1.3rem;font-weight:700;margin-bottom:1.75rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem}
+.fg label{font-size:0.76rem;color:var(--muted);font-weight:500;letter-spacing:0.04em}
+.fg input,.fg textarea,.fg select{background:rgba(255,255,255,0.04);border:0.5px solid rgba(99,140,255,0.15);border-radius:8px;padding:0.72rem 1rem;color:var(--text);font-family:var(--font-b);font-size:0.88rem;outline:none;transition:border-color 0.2s;width:100%}
+.fg select{cursor:pointer}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--accent)}
+.fg textarea{resize:vertical;min-height:115px}
+.fg select option{background:var(--surface2);color:var(--text)}
+.fsub{width:100%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:var(--font-b);font-weight:600;font-size:0.95rem;padding:1rem;border-radius:8px;transition:background 0.2s,transform 0.15s;margin-top:0.5rem}
+.fsub:hover{background:var(--accent2);transform:translateY(-1px)}
+.succ{display:none;background:rgba(0,200,150,0.1);border:0.5px solid rgba(0,200,150,0.3);color:var(--green2);border-radius:8px;padding:1rem;font-size:0.88rem;margin-top:1rem;text-align:center}
+
+/* FOOTER */
+footer{background:var(--bg);border-top:0.5px solid var(--border);padding:3rem 5vw 2rem}
+.fi{max-width:1200px;margin:0 auto}
+.ft{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;margin-bottom:2rem}
+.fbrand p{font-size:0.84rem;color:var(--muted);max-width:250px;line-height:1.75;margin-top:0.75rem}
+.fcol h4{font-size:0.75rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:1rem}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem}
+.fcol ul a{font-size:0.86rem;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.fcol ul a:hover{color:var(--accent2)}
+.fb{border-top:0.5px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.fb p{font-size:0.78rem;color:var(--muted2)}
+
+/* MOBILE NAV */
+.mnav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:150;background:rgba(4,6,13,0.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mnav.on{display:flex}
+.mnav a{font-size:1.5rem;font-family:var(--font-h);font-weight:700;color:var(--text);text-decoration:none}
+.mnav a:hover{color:var(--accent2)}
+.mclose{position:absolute;top:1.25rem;right:5vw;background:none;border:none;color:var(--text);font-size:1.8rem;cursor:pointer}
+
+/* ADDON CARD */
+.addon{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.addon-name{font-weight:600;margin-bottom:3px;font-size:0.92rem}
+.addon-sub{font-size:0.8rem;color:var(--muted)}
+.addon-price{color:var(--accent2);font-weight:700;font-size:0.95rem;white-space:nowrap}
+
+@media(max-width:900px){
+  .hgrid,.agrid,.cgrid{grid-template-columns:1fr}
+  .himgs{display:none}
+  .frow{grid-template-columns:1fr}
+  .nlinks{display:none}
+  .mbtn{display:block}
+  .st{border-right:none;padding:0}
+  .ft{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FLOAT -->
+<div class="waf">
+  <div class="wab-tip">Chat with us — we reply fast! 🚀</div>
+  <a class="wab" href="https://wa.me/256768155111?text=Hello%20Charles%20Tech%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#" onclick="go('home');return false">Charles<span>Tech</span></a>
+  <ul class="nlinks">
+    <li><a href="#" id="nh" onclick="go('home');return false" class="on">Home</a></li>
+    <li><a href="#" onclick="go('home');after('services');return false">Services</a></li>
+    <li><a href="#" id="np" onclick="go('portfolio');return false">Portfolio</a></li>
+    <li><a href="#" id="npr" onclick="go('pricing');return false">Pricing</a></li>
+    <li><a href="#" onclick="go('home');after('about');return false">About</a></li>
+    <li><a href="#" onclick="go('home');after('contact');return false" class="ncta">Contact Us</a></li>
+  </ul>
+  <button class="mbtn" onclick="toggleM()">☰</button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mnav" id="mn">
+  <button class="mclose" onclick="toggleM()">✕</button>
+  <a href="#" onclick="go('home');toggleM();return false">Home</a>
+  <a href="#" onclick="go('portfolio');toggleM();return false">Portfolio</a>
+  <a href="#" onclick="go('pricing');toggleM();return false">Pricing</a>
+  <a href="#" onclick="go('home');after('about');toggleM();return false">About</a>
+  <a href="#" onclick="go('home');after('contact');toggleM();return false">Contact</a>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="pg on" id="pg-home">
+
+<section class="hero">
+  <div class="horbs"><div class="orb o1"></div><div class="orb o2"></div></div>
+  <div class="hgrid">
+    <div>
+      <div class="htag">Kampala, Uganda 🇺🇬</div>
+      <h1>Technology<br>Solutions <em>Crafted</em><br>for Africa.</h1>
+      <p class="hsub">We design, build, and ship modern digital products, software systems, and infrastructure that help East African businesses thrive.</p>
+      <div class="hbtns">
+        <a href="#" onclick="go('home');after('contact');return false" class="btn-p">Start a Project →</a>
+        <a href="https://wa.me/256768155111?text=Hello%20Charles%20Tech%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank" class="btn-w">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="#" onclick="go('portfolio');return false" class="btn-o">View Portfolio</a>
+      </div>
+    </div>
+    <div class="himgs">
+      <div class="hi" style="height:380px"><img src="oma_1.jpeg" alt="Developer at Charles Tech"/></div>
+      <div class="hi"><img src="oma_2.jpeg" alt="Charles Tech"/></div>
+      <div class="hi"><img src="oma_3.png" alt="Tech ops"/></div>
+    </div>
+  </div>
+</section>
+
+<div class="sbar">
+  <div class="sin">
+    <div class="st"><div class="stn">50+</div><div class="stl">Projects Delivered</div></div>
+    <div class="st"><div class="stn">5+</div><div class="stl">Years Experience</div></div>
+    <div class="st"><div class="stn">30+</div><div class="stl">Happy Clients</div></div>
+    <div class="st"><div class="stn">24/7</div><div class="stl">Support</div></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="si">
+    <div class="stag">What We Do</div>
+    <h2>Services We Offer</h2>
+    <p class="ss">From concept to deployment, reliable digital solutions tailored to your business and the African market.</p>
+    <div class="svg">
+      <div class="svc"><div class="svico">🌐</div><h3>Web Development</h3><p>Custom websites and web apps with modern frameworks. Fast, secure, and mobile-optimised for Africa.</p></div>
+      <div class="svc"><div class="svico">📱</div><h3>Mobile Apps</h3><p>Native and cross-platform apps for Android and iOS, built to run smoothly on low-bandwidth networks.</p></div>
+      <div class="svc"><div class="svico">🖥️</div><h3>Software Systems</h3><p>Custom ERP, CRM, and management systems. Tailored software that automates operations and boosts efficiency.</p></div>
+      <div class="svc"><div class="svico">☁️</div><h3>Cloud & Infrastructure</h3><p>Cloud setup, migration, and DevOps. Scalable, resilient infrastructure so your systems stay online.</p></div>
+      <div class="svc"><div class="svico">🔒</div><h3>Cybersecurity</h3><p>Security audits, penetration testing, and monitoring to protect your business data and assets.</p></div>
+      <div class="svc"><div class="svico">📊</div><h3>Data & Analytics</h3><p>Dashboards, reports, and pipelines that turn raw data into decisions that move your business forward.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="si">
+    <div class="agrid">
+      <div cla
+      ss="aimg">
+        <img src="d:\CHARLES\photos oma\oma 1.jpeg" alt="Charles Tech"/>
+        <img src="d:\CHARLES\photos oma\oma 2.jpeg" alt="Charles Tech"/>
+        <img src="d:\CHARLES\photos oma\oma 3.png" alt="Charles Tech"/>
+        <div class="abadge"><strong>KLA</strong><span>Kampala, Uganda</span></div>
+      </div>
+      <div>
+        <div class="stag">About Charles Tech</div>
+        <h2>Powering Uganda's Digital Future</h2>
+        <p style="color:var(--muted);line-height:1.85;margin-bottom:1rem">Charles Tech is a Kampala-based company building world-class digital products for businesses in Uganda and across East Africa. We combine deep local knowledge with global technical expertise.</p>
+        <p style="color:var(--muted);line-height:1.85">Whether you're a startup or an enterprise scaling up, we partner with you at every step of your digital journey.</p>
+        <ul class="alist">
+          <li>End-to-end project ownership from discovery to deployment</li>
+          <li>Built-for-Africa solutions optimised for local connectivity</li>
+          <li>Transparent pricing and honest timelines</li>
+          <li>Post-launch support and continuous improvement</li>
+        </ul>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="#" onclick="go('pricing');return false" class="btn-p">View Pricing →</a>
+          <a href="#" onclick="go('portfolio');return false" class="btn-o">See Our Work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="si">
+    <div class="stag">Get In Touch</div>
+    <h2>Let's Build Something Great</h2>
+    <div class="cgrid">
+      <div>
+        <p class="ss" style="margin-bottom:0">Have a project in mind? Reach out — we respond within hours.</p>
+        <div class="citems">
+          <div class="citem"><div class="cico">📍</div><div><div class="clbl">Location</div><div class="cval">Kampala, Uganda</div></div></div>
+          <div class="citem"><div class="cico">📞</div><div><div class="clbl">Phone</div><div class="cval"><a href="tel:+256768155111">+256 768 155 111</a><br><a href="tel:+256704004537">+256 704 004 537</a></div></div></div>
+          <div class="citem"><div class="cico">✉️</div><div><div class="clbl">Email</div><div class="cval"><a href="mailto:lawokocharleslawat@gmail.com">lawokocharleslawat@gmail.com</a></div></div></div>
+          <div class="citem"><div class="cico">🕐</div><div><div class="clbl">Hours</div><div class="cval">Mon–Fri 8am–6pm · Sat 9am–2pm EAT</div></div></div>
+          <a class="wa-cb" href="https://wa.me/256768155111?text=Hello%20Charles%20Tech%2C%20I'd%20like%20to%20discuss%20a%20project." target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <div><strong>Chat on WhatsApp</strong><span>Tap to open — we reply fast!</span></div>
+          </a>
+        </div>
+      </div>
+      <div class="cform">
+        <h3>Send Us a Message</h3>
+        <div class="frow">
+          <div class="fg"><label>First Name</label><input type="text" id="fn" placeholder="John"/></div>
+          <div class="fg"><label>Last Name</label><input type="text" id="ln" placeholder="Doe"/></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" id="em" placeholder="you@example.com"/></div>
+        <div class="fg"><label>Phone</label><input type="tel" id="ph" placeholder="+256 7XX XXX XXX"/></div>
+        <div class="fg"><label>Service Interested In</label>
+          <select id="sv"><option value="">Select a service...</option><option>Web Development</option><option>Mobile App Development</option><option>Software Systems</option><option>Cloud & Infrastructure</option><option>Cybersecurity</option><option>Data & Analytics</option><option>Other</option></select>
+        </div>
+        <div class="fg"><label>Message</label><textarea id="msg" placeholder="Tell us about your project..."></textarea></div>
+        <button class="fsub" onclick="sendMsg()">Send Message →</button>
+        <div class="succ" id="succ">✓ Message received! We'll get back to you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /home -->
+
+<!-- ══ PORTFOLIO ══ -->
+<div class="pg" id="pg-portfolio">
+<section id="portfolio" style="padding-top:8rem">
+  <div class="si">
+    <div class="stag">Our Work</div>
+    <h2>Portfolio</h2>
+    <p class="ss">A selection of projects we've delivered for clients across Uganda and East Africa.</p>
+    <div class="ptabs">
+      <button class="ptab on" onclick="fport(this,'all')">All Projects</button>
+      <button class="ptab" onclick="fport(this,'web')">Web</button>
+      <button class="ptab" onclick="fport(this,'mobile')">Mobile</button>
+      <button class="ptab" onclick="fport(this,'system')">Systems</button>
+      <button class="ptab" onclick="fport(this,'data')">Data</button>
+    </div>
+    <div class="pgrid" id="pgrid">
+      <div class="pc" data-c="web"><div class="pimg" style="background:linear-gradient(135deg,#0d1224,#1a2a4a)"><span style="font-size:3.5rem">🏪</span></div><div class="pbody"><span class="ptag2">Web</span><h3>Kampala E-Commerce Platform</h3><p>Full-featured online marketplace connecting local vendors to customers across Uganda, with mobile money integration.</p><div class="ptechs"><span class="tpill">React</span><span class="tpill">Node.js</span><span class="tpill">MTN MoMo API</span><span class="tpill">PostgreSQL</span></div></div></div>
+      <div class="pc" data-c="mobile"><div class="pimg" style="background:linear-gradient(135deg,#0d1a12,#0a2a1a)"><span style="font-size:3.5rem">🚌</span></div><div class="pbody"><span class="ptag2">Mobile</span><h3>SafeRide Uganda</h3><p>Ride-hailing app for the Kampala boda-boda market, with offline-first capabilities and USSD fallback for low connectivity.</p><div class="ptechs"><span class="tpill">Flutter</span><span class="tpill">Firebase</span><span class="tpill">Google Maps</span><span class="tpill">USSD</span></div></div></div>
+      <div class="pc" data-c="system"><div class="pimg" style="background:linear-gradient(135deg,#1a1200,#2a1e00)"><span style="font-size:3.5rem">🏥</span></div><div class="pbody"><span class="ptag2">System</span><h3>Hospital Management System</h3><p>End-to-end HMS for a private clinic network covering patient records, billing, pharmacy, and reporting.</p><div class="ptechs"><span class="tpill">Django</span><span class="tpill">React</span><span class="tpill">MySQL</span><span class="tpill">Docker</span></div></div></div>
+      <div class="pc" data-c="data"><div class="pimg" style="background:linear-gradient(135deg,#001a20,#002a35)"><span style="font-size:3.5rem">📈</span></div><div class="pbody"><span class="ptag2">Data</span><h3>SACCO Analytics Dashboard</h3><p>Real-time financial analytics platform for a savings cooperative, with member performance insights and reports.</p><div class="ptechs"><span class="tpill">Python</span><span class="tpill">Power BI</span><span class="tpill">FastAPI</span><span class="tpill">Redis</span></div></div></div>
+      <div class="pc" data-c="web"><div class="pimg" style="background:linear-gradient(135deg,#1a0d24,#2a1040)"><span style="font-size:3.5rem">🎓</span></div><div class="pbody"><span class="ptag2">Web</span><h3>EduConnect Uganda</h3><p>E-learning portal for secondary schools with video lessons, quizzes, and teacher dashboards. Low-data optimised.</p><div class="ptechs"><span class="tpill">Next.js</span><span class="tpill">Mux Video</span><span class="tpill">Supabase</span><span class="tpill">PWA</span></div></div></div>
+      <div class="pc" data-c="mobile"><div class="pimg" style="background:linear-gradient(135deg,#001220,#001a30)"><span style="font-size:3.5rem">💳</span></div><div class="pbody"><span class="ptag2">Mobile</span><h3>AgriPay Wallet</h3><p>Mobile wallet for smallholder farmers enabling crop payment collection, savings, and micro-loan applications.</p><div class="ptechs"><span class="tpill">React Native</span><span class="tpill">Airtel Money</span><span class="tpill">Node.js</span><span class="tpill">MongoDB</span></div></div></div>
+    </div>
+    <div style="margin-top:3rem;text-align:center">
+      <p style="color:var(--muted);margin-bottom:1.5rem;font-size:0.92rem">Ready to add your project to this list?</p>
+      <a href="#" onclick="go('home');after('contact');return false" class="btn-p">Start Your Project →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ══ PRICING ══ -->
+<div class="pg" id="pg-pricing">
+<section id="pricing" style="padding-top:8rem">
+  <div class="si">
+    <div class="stag">Transparent Pricing</div>
+    <h2>Plans & Packages</h2>
+    <p class="ss">Honest, upfront pricing with no hidden fees. Custom quotes available for large or complex projects.</p>
+    <div class="pricegrid">
+      <div class="pcard">
+        <div class="pname">Starter</div>
+        <div class="pamt"><sup>UGX </sup>1.5M</div>
+        <div class="pper">from · per project</div>
+        <hr class="pdiv">
+        <ul class="pfeat">
+          <li>Professional website (up to 5 pages)</li>
+          <li>Mobile responsive design</li>
+          <li>Contact form & WhatsApp button</li>
+          <li>Basic SEO setup</li>
+          <li>1 month post-launch support</li>
+          <li class="no">Custom web application</li>
+          <li class="no">Database & backend</li>
+          <li class="no">API integrations</li>
+        </ul>
+        <a href="https://wa.me/256768155111?text=Hi%2C%20I'm%20interested%20in%20the%20Starter%20package." target="_blank" class="pcta out">Get Started on WhatsApp</a>
+      </div>
+      <div class="pcard feat">
+        <div class="pbadge">Most Popular</div>
+        <div class="pname">Professional</div>
+        <div class="pamt"><sup>UGX </sup>5M</div>
+        <div class="pper">from · per project</div>
+        <hr class="pdiv">
+        <ul class="pfeat">
+          <li>Full custom web application</li>
+          <li>Mobile app (Android or iOS)</li>
+          <li>Database design & backend API</li>
+          <li>Payment integration (MoMo, Airtel)</li>
+          <li>Admin dashboard</li>
+          <li>3 months post-launch support</li>
+          <li>Performance & security hardening</li>
+          <li class="no">Dedicated account manager</li>
+        </ul>
+        <a href="https://wa.me/256768155111?text=Hi%2C%20I'm%20interested%20in%20the%20Professional%20package." target="_blank" class="pcta">Get Started on WhatsApp</a>
+      </div>
+      <div class="pcard">
+        <div class="pname">Enterprise</div>
+        <div class="pamt" style="font-size:2rem;margin-top:0.35rem">Custom</div>
+        <div class="pper">tailored quote · ongoing</div>
+        <hr class="pdiv">
+        <ul class="pfeat">
+          <li>Full enterprise software system</li>
+          <li>Web + Mobile + Desktop apps</li>
+          <li>Cloud infrastructure & DevOps</li>
+          <li>Cybersecurity audit & monitoring</li>
+          <li>Data analytics & dashboards</li>
+          <li>Dedicated account manager</li>
+          <li>12 months priority support</li>
+          <li>SLA & uptime guarantees</li>
+        </ul>
+        <a href="https://wa.me/256768155111?text=Hi%2C%20I'm%20interested%20in%20an%20Enterprise%20solution." target="_blank" class="pcta">Get a Custom Quote</a>
+      </div>
+    </div>
+
+    <div style="margin-top:4rem">
+      <div class="stag">Extras</div>
+      <h2 style="font-size:1.75rem;margin-bottom:1.5rem">Available Add-ons</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem">
+        <div class="addon"><div><div class="addon-name">Domain + Hosting Setup</div><div class="addon-sub">Registration & server config</div></div><div class="addon-price">From 400K</div></div>
+        <div class="addon"><div><div class="addon-name">SEO & Digital Marketing</div><div class="addon-sub">Google, Meta, TikTok</div></div><div class="addon-price">From 800K/mo</div></div>
+        <div class="addon"><div><div class="addon-name">Staff Training</div><div class="addon-sub">System onboarding sessions</div></div><div class="addon-price">From 300K</div></div>
+        <div class="addon"><div><div class="addon-name">Monthly Maintenance</div><div class="addon-sub">Updates, backups, monitoring</div></div><div class="addon-price">From 500K/mo</div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:3.5rem;background:var(--surface);border:0.5px solid var(--border2);border-radius:16px;padding:2.5rem;text-align:center">
+      <div style="font-size:1.4rem;margin-bottom:0.75rem">💬</div>
+      <h3 style="font-family:var(--font-h);font-size:1.35rem;margin-bottom:0.75rem">Not sure which package fits?</h3>
+      <p style="color:var(--muted);margin-bottom:1.75rem;max-width:480px;margin-left:auto;margin-right:auto">Tell us about your project and we'll recommend the right solution — no commitment required.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="https://wa.me/256768155111?text=Hi%20Charles%20Tech%2C%20I%20need%20help%20choosing%20a%20package." target="_blank" class="btn-w">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="#" onclick="go('home');after('contact');return false" class="btn-o">Send an Email Instead</a>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="ft">
+      <div class="fbrand">
+        <a class="logo" href="#" onclick="go('home');return false">Charles<span>Tech</span></a>
+        <p>Building world-class digital products for East Africa. Based in Kampala, serving the continent.</p>
+      </div>
+      <div class="fcol"><h4>Pages</h4><ul>
+        <li><a href="#" onclick="go('home');return false">Home</a></li>
+        <li><a href="#" onclick="go('portfolio');return false">Portfolio</a></li>
+        <li><a href="#" onclick="go('pricing');return false">Pricing</a></li>
+        <li><a href="#" onclick="go('home');after('about');return false">About</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Services</h4><ul>
+        <li><a href="#">Web Development</a></li>
+        <li><a href="#">Mobile Apps</a></li>
+        <li><a href="#">Software Systems</a></li>
+        <li><a href="#">Cybersecurity</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Contact</h4><ul>
+        <li><a href="tel:+256768155111">+256 768 155 111</a></li>
+        <li><a href="tel:+256704004537">+256 704 004 537</a></li>
+        <li><a href="mailto:lawokocharleslawat@gmail.com">Email Us</a></li>
+        <li><a href="https://wa.me/256768155111" target="_blank">WhatsApp Us</a></li>
+      </ul></div>
+    </div>
+    <div class="fb"><p>© 2025 Charles Tech · Kampala, Uganda · All rights reserved.</p><p>Crafted with trust in Uganda</p></div>
+  </div>
+</footer>
+
+<script>
+function go(name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pg-'+name).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  ['nh','np','npr'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('on')});
+  const map={home:'nh',portfolio:'np',pricing:'npr'};
+  const t=document.getElementById(map[name]);if(t)t.classList.add('on');
+}
+function after(id){setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})},60)}
+function toggleM(){document.getElementById('mn').classList.toggle('on')}
+function fport(btn,cat){
+  document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.pc').forEach(c=>{c.style.display=(cat==='all'||c.dataset.c===cat)?'block':'none'});
+}
+function sendMsg(){
+  const fn=document.getElementById('fn').value.trim();
+  const em=document.getElementById('em').value.trim();
+  const msg=document.getElementById('msg').value.trim();
+  if(!fn||!em||!msg){alert('Please fill in your name, email, and message.');return}
+  const btn=document.querySelector('.fsub');
+  btn.textContent='Sending...';btn.disabled=true;
+  setTimeout(()=>{
+    btn.style.display='none';
+    document.getElementById('succ').style.display='block';
+    ['fn','ln','em','ph','sv','msg'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+  },1200);
+}
+</script>
+</body>
+</html>
